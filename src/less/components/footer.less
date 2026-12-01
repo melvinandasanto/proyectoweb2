@@ -1,0 +1,120 @@
+.site-footer {
+    padding: 4.5rem 5% 1.5rem;
+    color: @primary-text-color;
+    background-color: @dark-green-color;
+
+    .footer-container {
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+
+    .footer-main {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+        gap: 3rem;
+        padding-bottom: 3.5rem;
+    }
+
+    .footer-brand {
+        .footer-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 1.25rem;
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+
+            span:last-child {
+                color: @accent-color;
+            }
+        }
+
+        p {
+            max-width: 320px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.92rem;
+        }
+    }
+
+    .footer-links,
+    .footer-contact {
+        h3 {
+            margin-bottom: 1.25rem;
+            color: @white-color;
+            font-size: 1rem;
+        }
+    }
+
+    .footer-links {
+        ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+
+            a {
+                color: rgba(255, 255, 255, 0.7);
+                font-size: 0.9rem;
+                transition: color 0.3s ease;
+
+                &:hover {
+                    color: @accent-color;
+                }
+            }
+        }
+    }
+
+    .footer-contact {
+        p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .footer-contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: @accent-color;
+            font-weight: 700;
+
+            &:hover {
+                color: @white-color;
+            }
+        }
+    }
+
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+        p,
+        span {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.82rem;
+        }
+    }
+
+    @media (max-width: 900px) {
+        .footer-main {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 600px) {
+        padding-top: 3rem;
+
+        .footer-main {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .footer-bottom {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+    }
+}
