@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Login | INSAVA</title>
+    <link rel="stylesheet" href="../src/style.css">
+</head>
+
+<body>
+    {{> Header}}
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <p class="eyebrow">Área de clientes</p>
+                <h1 data-auth-title>Iniciar sesión</h1>
+            </div>
+        </section>
+        <section class="section container auth-section">
+            <form class="form-card" data-auth-form="login">
+                <div class="field">
+                    <label for="login-email">Correo electrónico</label>
+                    <input id="login-email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                    <label for="login-password">Contraseña</label>
+                    <input id="login-password" name="password" type="password" autocomplete="current-password"
+                        required>
+                </div>
+                <button class="button button-primary" type="submit">Ingresar</button>
+                <p class="form-message" data-form-message aria-live="polite"></p>
+                <p class="muted">¿Eres usuario nuevo? <button class="auth-switch" type="button"
+                        data-show-register>Crear una cuenta</button></p>
+            </form>
+
+            <form class="form-card" data-auth-form="register" hidden>
+                <div class="field">
+                    <label for="register-name">Nombre completo</label>
+                    <input id="register-name" name="name" autocomplete="name" required>
+                </div>
+                <div class="field">
+                    <label for="register-email">Correo electrónico</label>
+                    <input id="register-email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                    <label for="register-password">Contraseña (mínimo 8 caracteres)</label>
+                    <input id="register-password" name="password" type="password" autocomplete="new-password"
+                        minlength="8" required>
+                </div>
+                <div class="field">
+                    <label for="register-password-confirm">Confirmar contraseña</label>
+                    <input id="register-password-confirm" name="password-confirm" type="password"
+                        autocomplete="new-password" minlength="8" required>
+                </div>
+                <button class="button button-primary" type="submit">Registrarme</button>
+                <p class="form-message" data-form-message aria-live="polite"></p>
+                <p class="muted">¿Ya tienes una cuenta? <button class="auth-switch" type="button"
+                        data-show-login>Inicia sesión</button></p>
+            </form>
+        </section>
+    </main>
+    {{> Footer}}
+    <script type="module" src="../src/main.js"></script>
+</body>
+
+</html>

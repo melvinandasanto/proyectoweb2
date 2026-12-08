@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Seguimiento de pedidos | INSAVA</title>
+    <link rel="stylesheet" href="../src/style.css">
+</head>
+
+<body>
+    {{> Header}}
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <p class="eyebrow">Mi cuenta</p>
+                <h1>Seguimiento de pedidos</h1>
+            </div>
+        </section>
+        <section class="section container content-narrow">
+            <form class="form-card" data-demo-form>
+                <div class="field"><label for="order">Número de pedido</label><input id="order"
+                        placeholder="Ej. AG-00124" required></div><button class="button button-primary"
+                    type="submit">Consultar estado</button>
+                <p class="form-message" data-form-message aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+    {{> Footer}}
+    <script type="module" src="../src/main.js"></script>
+</body>
+
+</html>
