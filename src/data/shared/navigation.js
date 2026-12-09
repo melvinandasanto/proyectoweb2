@@ -1,3 +1,4 @@
+
 const routes = {
     inicio: "index.html",
     nosotros: "pages/nosotros.html",
@@ -24,7 +25,6 @@ const navigation = {
         },
         {
             label: "Productos",
-            url: routes.semillas,
             children: [
                 { label: "Semillas", url: routes.semillas },
                 { label: "Insumos", url: routes.insumos },

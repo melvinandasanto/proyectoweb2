@@ -1,3 +1,4 @@
+
 <header class="site-header">
     <div class="header-container">
 
@@ -25,12 +26,22 @@
                 {{#each headerLinks}}
                     <li{{#if children}} class="nav-dropdown"{{/if}}>
 
-                        <a href="{{@root.baseUrl}}{{url}}"{{#if className}} class="{{className}}"{{/if}}>
-                            {{label}}
-                        </a>
-
                         {{#if children}}
-                            <ul class="dropdown-menu">
+                            <button
+                                class="dropdown-toggle"
+                                type="button"
+                                aria-expanded="false"
+                                aria-controls="dropdown-{{@index}}"
+                            >
+                                {{label}}
+                                <span aria-hidden="true">▾</span>
+                            </button>
+
+                            <ul
+                                class="dropdown-menu"
+                                id="dropdown-{{@index}}"
+                                hidden
+                            >
                                 {{#each children}}
                                     <li>
                                         <a href="{{@root.baseUrl}}{{url}}">
@@ -39,6 +50,10 @@
                                     </li>
                                 {{/each}}
                             </ul>
+                        {{else}}
+                            <a href="{{@root.baseUrl}}{{url}}"{{#if className}} class="{{className}}"{{/if}}>
+                                {{label}}
+                            </a>
                         {{/if}}
 
                     </li>

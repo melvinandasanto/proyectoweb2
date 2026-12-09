@@ -2,6 +2,7 @@ import "./less/style.less";
 import pedidos from "./data/pages/pedidos.js";
 
 
+
 // ==========================================
 // NAVEGACIÓN Y MENÚ MÓVIL
 // ==========================================
@@ -11,31 +12,104 @@ const navigation = document.querySelector(".main-nav");
 
 if (menuToggle && navigation) {
 
+    const dropdowns = Array.from(
+        navigation.querySelectorAll(".dropdown-toggle")
+    ).map((button) => ({
+        button,
+        menu: document.getElementById(
+            button.getAttribute("aria-controls")
+        )
+    })).filter(({ menu }) => menu !== null);
+
+    const setDropdownState = (dropdown, isOpen) => {
+        dropdown.button.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
+        dropdown.menu.hidden = !isOpen;
+    };
+
+    const closeDropdowns = () => {
+        dropdowns.forEach((dropdown) => {
+            setDropdownState(dropdown, false);
+        });
+    };
+
     const setMenuState = (isOpen) => {
         navigation.classList.toggle("is-open", isOpen);
 
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
 
         menuToggle.setAttribute(
             "aria-label",
             isOpen ? "Cerrar menú" : "Abrir menú"
         );
+
+        if (!isOpen) {
+            closeDropdowns();
+        }
     };
 
     menuToggle.addEventListener("click", () => {
-        setMenuState(!navigation.classList.contains("is-open"));
+        setMenuState(
+            !navigation.classList.contains("is-open")
+        );
+    });
+
+    dropdowns.forEach((dropdown) => {
+
+        dropdown.button.addEventListener("click", () => {
+
+            const isOpen =
+                dropdown.button.getAttribute("aria-expanded") === "true";
+
+            closeDropdowns();
+
+            setDropdownState(dropdown, !isOpen);
+        });
+    });
+
+    document.addEventListener("click", (event) => {
+
+        dropdowns.forEach((dropdown) => {
+
+            if (
+                !dropdown.button.contains(event.target) &&
+                !dropdown.menu.contains(event.target)
+            ) {
+                setDropdownState(dropdown, false);
+            }
+        });
     });
 
     document.addEventListener("keydown", (event) => {
-        if (
-            event.key === "Escape" &&
-            navigation.classList.contains("is-open")
-        ) {
+
+        if (event.key !== "Escape") {
+            return;
+        }
+
+        const openDropdown = dropdowns.find(
+            (dropdown) =>
+                dropdown.button.getAttribute("aria-expanded") === "true"
+        );
+
+        if (openDropdown) {
+            setDropdownState(openDropdown, false);
+            openDropdown.button.focus();
+            return;
+        }
+
+        if (navigation.classList.contains("is-open")) {
             setMenuState(false);
             menuToggle.focus();
         }
     });
 }
+
 
 
 // ==========================================
