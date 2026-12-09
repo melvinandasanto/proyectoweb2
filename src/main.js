@@ -1,11 +1,7 @@
 import "./less/style.less";
 import pedidos from "./data/pages/pedidos.js";
 
-
-
-// ==========================================
-// NAVEGACIÓN Y MENÚ MÓVIL
-// ==========================================
+// APARTADO DE NAVEGACIÓN Y MENÚ MÓVIL
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".main-nav");
@@ -112,18 +108,15 @@ if (menuToggle && navigation) {
 
 
 
-// ==========================================
-// AÑO AUTOMÁTICO DEL FOOTER
-// ==========================================
+// AÑO DE FORMA AUTOMÁTICA DEL FOOTE
+
 
 document.querySelectorAll("[data-year]").forEach((element) => {
     element.textContent = new Date().getFullYear();
 });
 
 
-// ==========================================
 // SEGUIMIENTO DE PEDIDOS
-// ==========================================
 
 const orderForm = document.querySelector("form[data-demo-form]");
 
@@ -177,9 +170,7 @@ if (orderForm instanceof HTMLFormElement) {
 }
 
 
-// ==========================================
 // CONSULTAS Y REPORTES
-// ==========================================
 
 const consultationForm = document.querySelector("[data-consultation-form]");
 
@@ -421,9 +412,9 @@ if (consultationForm instanceof HTMLFormElement) {
 }
 
 
-// ==========================================
-// REGISTRO E INICIO DE SESIÓN
-// ==========================================
+
+// REGISTRO Y ADEMAS DEL INICIO DE SESIÓN
+
 
 const loginForm = document.querySelector('[data-auth-form="login"]');
 const registerForm = document.querySelector('[data-auth-form="register"]');
@@ -434,7 +425,7 @@ if (
     registerForm instanceof HTMLFormElement
 ) {
 
-    // Cuentas temporales de demostración
+    // CUENTAS TEMPORALES
 
     const accounts = [];
 
@@ -450,7 +441,7 @@ if (
         }
     };
 
-    // Alternar entre inicio de sesión y registro
+    // ALTERNAR ENTRE FORMULARIOS DE REGISTRO E INICIO DE SESIÓN
 
     const showForm = (mode) => {
 
@@ -477,7 +468,7 @@ if (
         activeForm.querySelector("input")?.focus();
     };
 
-    // Validar coincidencia de contraseñas
+    // VALIDACIÓN DE CONTRASEÑAS
 
     const validatePasswordConfirmation = () => {
 
@@ -608,9 +599,10 @@ if (
 }
 
 
-// ==========================================
+
 // INFORMACIÓN DE USUARIO
-// ==========================================
+
+
 
 const profileForm = document.querySelector("[data-profile-form]");
 
