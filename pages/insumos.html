@@ -3,13 +3,26 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Descubre los insumos agrícolas de INSAVA para la nutrición, protección y crecimiento de tus cultivos."
+    >
+
+    <meta name="theme-color" content="#234B35">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <title>Insumos | INSAVA</title>
-    <link rel="stylesheet" href="../src/style.css">
 </head>
 
 <body>
     {{> Header}}
+
     <main>
         <section class="page-hero">
             <div class="container">
@@ -17,25 +30,28 @@
                 <h1>Insumos agrícolas</h1>
             </div>
         </section>
+
         <section class="section container">
-            <p class="content-narrow">Encuentra soluciones para la nutrición y protección de tus cultivos.</p>
+            <p class="content-narrow">
+                Encuentra soluciones para la nutrición y protección de tus cultivos.
+            </p>
+
             <div class="card-grid card-grid-3">
-                <article class="card"><span class="card-icon">🌿</span>
-                    <h3>Abonos orgánicos</h3>
-                    <p>Alternativas para mejorar la salud y fertilidad del suelo.</p>
-                </article>
-                <article class="card"><span class="card-icon">♻️</span>
-                    <h3>Compost</h3>
-                    <p>Materia orgánica transformada para enriquecer tus cultivos.</p>
-                </article>
-                <article class="card"><span class="card-icon">🧪</span>
-                    <h3>Complementos</h3>
-                    <p>Insumos seleccionados para acompañar tu producción.</p>
-                </article>
+
+                {{#each supplies}}
+                    <article class="card">
+                        <span class="card-icon" aria-hidden="true">{{icon}}</span>
+                        <h2>{{title}}</h2>
+                        <p>{{description}}</p>
+                    </article>
+                {{/each}}
+
             </div>
         </section>
     </main>
+
     {{> Footer}}
+
     <script type="module" src="../src/main.js"></script>
 </body>
 

@@ -3,13 +3,26 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Descubre las variedades de semillas agrícolas que ofrece INSAVA para las diferentes etapas de producción y cosecha."
+    >
+
+    <meta name="theme-color" content="#234B35">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <title>Semillas | INSAVA</title>
-    <link rel="stylesheet" href="../src/style.css">
 </head>
 
 <body>
     {{> Header}}
+
     <main>
         <section class="page-hero">
             <div class="container">
@@ -17,24 +30,32 @@
                 <h1>Semillas para cada cosecha</h1>
             </div>
         </section>
+
         <section class="section container">
-            <div class="card-grid card-grid-3"><a class="card" href="./frutos.html"><span
-                        class="card-icon">🍅</span>
-                    <h3>Frutos</h3>
-                    <p>Conoce nuestras opciones de semillas para cultivos de frutos.</p>
-                </a>
-                <article class="card"><span class="card-icon">🌽</span>
-                    <h3>Granos</h3>
-                    <p>Variedades seleccionadas para diferentes condiciones.</p>
-                </article>
-                <article class="card"><span class="card-icon">🥬</span>
-                    <h3>Hortalizas</h3>
-                    <p>Semillas para proyectos productivos y huertos.</p>
-                </article>
+            <div class="card-grid card-grid-3">
+
+                {{#each seeds}}
+                    {{#if url}}
+                        <a class="card" href="{{@root.baseUrl}}{{url}}">
+                            <span class="card-icon" aria-hidden="true">{{icon}}</span>
+                            <h2>{{title}}</h2>
+                            <p>{{description}}</p>
+                        </a>
+                    {{else}}
+                        <article class="card">
+                            <span class="card-icon" aria-hidden="true">{{icon}}</span>
+                            <h2>{{title}}</h2>
+                            <p>{{description}}</p>
+                        </article>
+                    {{/if}}
+                {{/each}}
+
             </div>
         </section>
     </main>
+
     {{> Footer}}
+
     <script type="module" src="../src/main.js"></script>
 </body>
 

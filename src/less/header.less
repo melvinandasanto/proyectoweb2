@@ -7,7 +7,7 @@
     border-bottom: 1px solid @border-color;
 
     .header-container {
-        max-width: 1400px;
+        max-width: @breaks[wide];
         min-height: 85px;
         margin: 0 auto;
         padding: 0 5%;
@@ -115,7 +115,8 @@
         }
     }
 
-    @media (max-width: 1024px) {
+    // Navegación responsive
+    @media (max-width: @breaks[desktop]) {
         .header-container {
             min-height: 75px;
         }
@@ -133,6 +134,10 @@
             padding: 1.5rem 5%;
             background-color: @secondary-bg-color;
             border-bottom: 1px solid @border-color;
+
+            max-height: calc(100vh - 75px);
+            max-height: calc(100dvh - 75px);
+            overflow-y: auto;
 
             &.is-open {
                 display: block;
@@ -154,6 +159,13 @@
                     background: transparent;
                 }
             }
+        }
+    }
+
+    // Accesibilidad: reducir movimiento
+    @media (prefers-reduced-motion: reduce) {
+        .main-nav > ul > li > a {
+            transition: none;
         }
     }
 }

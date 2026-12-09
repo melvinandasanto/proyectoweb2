@@ -22,29 +22,28 @@
         [class*='col-'] {
             flex: 0 0;
             display: flex;
-            border: 1px solid #000;
         }
 
         .generarColumnas('', 12);
 
         .offset-clear {
-            margin-left: none;
+            margin-left: 0;
         }
 
         @media (min-width: @breaks[tablet]) {
             .generarColumnas('m-', 12);
 
             .offset-m-clear {
-                margin-left: 0px;
+                margin-left: 0;
             }
         }
 
         @media (min-width: @breaks[desktop]) {
             .generarColumnas('l-', 12);
+
             .offset-l-clear {
-                margin-left: 0px;
+                margin-left: 0;
             }
         }
-
     }
 }

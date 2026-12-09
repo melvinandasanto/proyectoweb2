@@ -3,13 +3,26 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Conoce las variedades de semillas de frutos del catálogo de INSAVA y consulta su disponibilidad."
+    >
+
+    <meta name="theme-color" content="#234B35">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <title>Frutos | INSAVA</title>
-    <link rel="stylesheet" href="../src/style.css">
 </head>
 
 <body>
     {{> Header}}
+
     <main>
         <section class="page-hero">
             <div class="container">
@@ -17,25 +30,24 @@
                 <h1>Frutos</h1>
             </div>
         </section>
+
         <section class="section container">
             <div class="card-grid card-grid-3">
-                <article class="card">
-                    <h3>Tomate</h3>
-                    <p>Semilla para cultivos de fruto uniforme y buen rendimiento.</p><span
-                        class="badge">Disponible</span>
-                </article>
-                <article class="card">
-                    <h3>Chile dulce</h3>
-                    <p>Opción para producciones protegidas o a campo abierto.</p><span class="badge">Disponible</span>
-                </article>
-                <article class="card">
-                    <h3>Pepino</h3>
-                    <p>Alternativa de ciclo productivo corto.</p><span class="badge">Consultar</span>
-                </article>
+
+                {{#each fruits}}
+                    <article class="card">
+                        <h2>{{title}}</h2>
+                        <p>{{description}}</p>
+                        <span class="badge">{{status}}</span>
+                    </article>
+                {{/each}}
+
             </div>
         </section>
     </main>
+
     {{> Footer}}
+
     <script type="module" src="../src/main.js"></script>
 </body>
 

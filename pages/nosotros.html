@@ -3,14 +3,26 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Conoce INSAVA, nuestra misión, visión y compromiso con el desarrollo agrícola y el crecimiento vegetal."
+    >
+
+    <meta name="theme-color" content="#234B35">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <title>Nosotros | INSAVA</title>
-    <link rel="stylesheet" href="../src/style.css">
 </head>
 
 <body>
-     
     {{> Header}}
+
     <main>
         <section class="page-hero">
             <div class="container">
@@ -18,23 +30,32 @@
                 <h1>Crecer junto al campo</h1>
             </div>
         </section>
+
         <section class="section container content-narrow">
             <h2>Experiencia que se cultiva</h2>
-            <p>Somos una empresa dedicada a la comercialización de semillas y a la prestación de servicios agrícolas.
-                Trabajamos para brindar soluciones confiables a productores y aliados.</p>
+
+            <p>
+                Somos una empresa dedicada a la comercialización de semillas
+                y a la prestación de servicios agrícolas.
+                Trabajamos para brindar soluciones confiables a productores
+                y aliados.
+            </p>
+
             <div class="two-columns">
-                <div class="card">
-                    <h3>Misión</h3>
-                    <p>Facilitar productos y servicios que aporten valor a cada proyecto agrícola.</p>
-                </div>
-                <div class="card">
-                    <h3>Visión</h3>
-                    <p>Ser un aliado reconocido por su calidad, cercanía e innovación.</p>
-                </div>
+
+                {{#each companyValues}}
+                    <div class="card">
+                        <h3>{{title}}</h3>
+                        <p>{{description}}</p>
+                    </div>
+                {{/each}}
+
             </div>
         </section>
     </main>
+
     {{> Footer}}
+
     <script type="module" src="../src/main.js"></script>
 </body>
 

@@ -2,7 +2,7 @@
     <div class="header-container">
 
         <a href="{{baseUrl}}index.html" class="brand">
-            <span class="brand-icon">🌱</span>
+            <span class="brand-icon" aria-hidden="true">🌱</span>
             <span class="brand-name">INSA<span>VA</span></span>
         </a>
 
@@ -11,44 +11,38 @@
             type="button"
             aria-label="Abrir menú"
             aria-expanded="false"
+            aria-controls="main-navigation"
         >
             ☰
         </button>
 
-        <nav class="main-nav" aria-label="Navegación principal">
+        <nav
+            id="main-navigation"
+            class="main-nav"
+            aria-label="Navegación principal"
+        >
             <ul>
-                <li>
-                    <a href="{{baseUrl}}index.html">Inicio</a>
-                </li>
+                {{#each headerLinks}}
+                    <li{{#if children}} class="nav-dropdown"{{/if}}>
 
-                <li>
-                    <a href="{{baseUrl}}pages/nosotros.html">Nosotros</a>
-                </li>
+                        <a href="{{@root.baseUrl}}{{url}}"{{#if className}} class="{{className}}"{{/if}}>
+                            {{label}}
+                        </a>
 
-                <li class="nav-dropdown">
-                    <a href="{{baseUrl}}pages/semillas.html">Productos</a>
-                    <ul class="dropdown-menu">
-                        <li><a href="{{baseUrl}}pages/semillas.html">Semillas</a></li>
-                        <li><a href="{{baseUrl}}pages/insumos.html">Insumos</a></li>
-                        <li><a href="{{baseUrl}}pages/frutos.html">Frutos</a></li>
-                    </ul>
-                </li>
+                        {{#if children}}
+                            <ul class="dropdown-menu">
+                                {{#each children}}
+                                    <li>
+                                        <a href="{{@root.baseUrl}}{{url}}">
+                                            {{label}}
+                                        </a>
+                                    </li>
+                                {{/each}}
+                            </ul>
+                        {{/if}}
 
-                <li>
-                    <a href="{{baseUrl}}pages/maquila.html">Maquila</a>
-                </li>
-
-                <li>
-                    <a href="{{baseUrl}}pages/consultas-reportes.html">
-                        Consultas
-                    </a>
-                </li>
-
-                <li>
-                    <a href="{{baseUrl}}pages/login.html" class="nav-action">
-                        Ingresar
-                    </a>
-                </li>
+                    </li>
+                {{/each}}
             </ul>
         </nav>
 

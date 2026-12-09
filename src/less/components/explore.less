@@ -19,7 +19,7 @@
             line-height: 1.2;
 
             span {
-                color: @alternate-bg-color;
+                color: darken(@alternate-bg-color, 10%);
             }
         }
 
@@ -40,7 +40,7 @@
 
     .explore-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1.25rem;
     }
 
@@ -53,6 +53,7 @@
         background-color: @secondary-bg-color;
         border: 1px solid @border-color;
         border-radius: 14px;
+        overflow-wrap: anywhere;
         transition: transform 0.3s ease, box-shadow 0.3s ease;
 
         &:hover {
@@ -79,7 +80,7 @@
 
         .explore-link {
             margin-top: auto;
-            color: @alternate-bg-color;
+            color: @primary-bg-color;
             font-weight: 700;
         }
     }
@@ -90,7 +91,7 @@
         border-radius: 18px;
 
         .portal-grid {
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
 
             .explore-card {
                 background-color: @white-color;
@@ -98,26 +99,36 @@
         }
     }
 
-    @media (max-width: 1024px) {
-        .explore-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
+    // Adaptación a tablets
+    @media (max-width: @breaks[desktop]) {
+        .explore-grid,
         .portal-group .portal-grid {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 
+    // Adaptación a celulares
     @media (max-width: 600px) {
         padding: 4rem 5%;
 
         .explore-grid,
         .portal-group .portal-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
         }
 
         .portal-group {
             padding: 1.25rem;
+        }
+    }
+
+    // Accesibilidad: reducir movimiento
+    @media (prefers-reduced-motion: reduce) {
+        .explore-card {
+            transition: none;
+
+            &:hover {
+                transform: none;
+            }
         }
     }
 }

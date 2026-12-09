@@ -3,13 +3,26 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Consulta el historial de pedidos y sus estados en el área de clientes de INSAVA."
+    >
+
+    <meta name="theme-color" content="#234B35">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <title>Pedidos | INSAVA</title>
-    <link rel="stylesheet" href="../src/style.css">
 </head>
 
 <body>
     {{> Header}}
+
     <main>
         <section class="page-hero">
             <div class="container">
@@ -17,38 +30,49 @@
                 <h1>Pedidos</h1>
             </div>
         </section>
+
         <section class="section container">
+
+            <p class="muted">
+                Historial de pedidos de demostración con datos ficticios.
+            </p>
+
             <div class="table-wrapper">
-                <table class="data-table">
+                <table class="data-table" aria-label="Historial de pedidos">
                     <thead>
                         <tr>
-                            <th>Pedido</th>
-                            <th>Fecha</th>
-                            <th>Total</th>
-                            <th>Estado</th>
+                            {{#each orderHeaders}}
+                                <th scope="col">{{this}}</th>
+                            {{/each}}
                         </tr>
                     </thead>
+
                     <tbody>
-                        <tr>
-                            <td>#AG-00124</td>
-                            <td>12/11/2026</td>
-                            <td>$245.00</td>
-                            <td><span class="badge">Procesando</span></td>
-                        </tr>
-                        <tr>
-                            <td>#AG-00118</td>
-                            <td>02/10/2026</td>
-                            <td>$128.50</td>
-                            <td><span class="badge">Completado</span></td>
-                        </tr>
+                        {{#each orders}}
+                            <tr>
+                                <td>{{number}}</td>
+                                <td>{{date}}</td>
+                                <td>{{total}}</td>
+                                <td>
+                                    <span class="badge">{{status}}</span>
+                                </td>
+                            </tr>
+                        {{/each}}
                     </tbody>
                 </table>
             </div>
-            <p><a class="button button-primary" href="./seguimiento-pedidos.html">Dar seguimiento a un pedido</a>
+
+            <p>
+                <a class="button button-primary" href="./seguimiento-pedidos.html">
+                    Dar seguimiento a un pedido
+                </a>
             </p>
+
         </section>
     </main>
+
     {{> Footer}}
+
     <script type="module" src="../src/main.js"></script>
 </body>
 

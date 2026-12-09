@@ -16,53 +16,30 @@
 
         <div class="services-grid">
 
-            <article class="service-card">
-                <div class="service-image">
-                    <img
-                        src="./src/assets/servicio-compost.jpg"
-                        alt="Producción de compost y abonos orgánicos"
-                        loading="lazy"
-                    />
-                </div>
+            {{#each services}}
+                <article class="service-card">
+                    <div class="service-image">
+                        <img
+                            src="{{image}}"
+                            alt="{{alt}}"
+                            loading="lazy"
+                        />
+                    </div>
 
-                <div class="service-content">
-                    <span class="service-number">01 / SERVICIOS AGRÍCOLAS</span>
-                    <h3>Compost y abonos orgánicos</h3>
-                    <p>
-                        Producción de compost y abonos orgánicos de
-                        alta calidad, orientados a mejorar la fertilidad
-                        del suelo y favorecer el crecimiento vegetal.
-                    </p>
+                    <div class="service-content">
+                        <span class="service-number">
+                            {{number}} / {{category}}
+                        </span>
 
-                    <a href="./pages/insumos.html">
-                        Conocer más <span>→</span>
-                    </a>
-                </div>
-            </article>
+                        <h3>{{title}}</h3>
+                        <p>{{description}}</p>
 
-            <article class="service-card">
-                <div class="service-image">
-                    <img
-                        src="./src/assets/servicio-maquila.jpg"
-                        alt="Plántulas cultivadas en bandejas de vivero"
-                        loading="lazy"
-                    />
-                </div>
-
-                <div class="service-content">
-                    <span class="service-number">02 / SERVICIOS AGRÍCOLAS</span>
-                    <h3>Maquila de plántulas</h3>
-                    <p>
-                        Servicio especializado en el maquilado de
-                        plántulas, acompañando las primeras etapas
-                        del desarrollo de los cultivos.
-                    </p>
-
-                    <a href="./pages/maquila.html">
-                        Conocer más <span>→</span>
-                    </a>
-                </div>
-            </article>
+                        <a href="{{@root.baseUrl}}{{url}}">
+                            {{linkText}} <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </article>
+            {{/each}}
 
         </div>
 

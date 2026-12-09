@@ -10,7 +10,11 @@
 
     .footer-main {
         display: grid;
-        grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+        grid-template-columns:
+            minmax(0, 1.5fr)
+            minmax(0, 1fr)
+            minmax(0, 1fr)
+            minmax(0, 1.3fr);
         gap: 3rem;
         padding-bottom: 3.5rem;
     }
@@ -39,6 +43,8 @@
 
     .footer-links,
     .footer-contact {
+        overflow-wrap: anywhere;
+
         h3 {
             margin-bottom: 1.25rem;
             color: @white-color;
@@ -74,6 +80,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.6rem;
+            max-width: 100%;
             color: @accent-color;
             font-weight: 700;
 
@@ -85,6 +92,7 @@
 
     .footer-bottom {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
         gap: 1rem;
         padding-top: 1.5rem;
@@ -98,23 +106,32 @@
         }
     }
 
+    // Adaptación a tablets
     @media (max-width: 900px) {
         .footer-main {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 
+    // Adaptación a celulares
     @media (max-width: 600px) {
         padding-top: 3rem;
 
         .footer-main {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
             gap: 2rem;
         }
 
         .footer-bottom {
             flex-direction: column;
             gap: 0.5rem;
+        }
+    }
+
+    // Accesibilidad: reducir movimiento
+    @media (prefers-reduced-motion: reduce) {
+        .footer-links ul a {
+            transition: none;
         }
     }
 }

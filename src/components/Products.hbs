@@ -15,74 +15,28 @@
 
         <div class="products-grid">
 
-            <article class="product-card">
-                <div class="product-image">
-                    <img
-                        src="./src/assets/producto-semillas.jpg"
-                        alt="Variedad de semillas agrícolas"
-                        loading="lazy"
-                    />
-                    <span class="product-number">01</span>
-                </div>
+            {{#each products}}
+                <article class="product-card">
+                    <div class="product-image">
+                        <img
+                            src="{{image}}"
+                            alt="{{alt}}"
+                            loading="lazy"
+                        />
+                        <span class="product-number">{{number}}</span>
+                    </div>
 
-                <div class="product-info">
-                    <span class="product-category">PRODUCTOS AGRÍCOLAS</span>
-                    <h3>Semillas</h3>
-                    <p>
-                        Encuentra semillas para diferentes cultivos
-                        y necesidades de producción.
-                    </p>
-                    <a href="./pages/semillas.html">
-                        Explorar semillas <span>→</span>
-                    </a>
-                </div>
-            </article>
+                    <div class="product-info">
+                        <span class="product-category">{{category}}</span>
+                        <h3>{{title}}</h3>
+                        <p>{{description}}</p>
 
-            <article class="product-card">
-                <div class="product-image">
-                    <img
-                        src="./src/assets/producto-insumos.jpg"
-                        alt="Insumos utilizados en la producción agrícola"
-                        loading="lazy"
-                    />
-                    <span class="product-number">02</span>
-                </div>
-
-                <div class="product-info">
-                    <span class="product-category">CUIDADO Y NUTRICIÓN</span>
-                    <h3>Insumos</h3>
-                    <p>
-                        Productos destinados al cuidado, nutrición
-                        y desarrollo de los cultivos.
-                    </p>
-                    <a href="./pages/insumos.html">
-                        Explorar insumos <span>→</span>
-                    </a>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="product-image">
-                    <img
-                        src="./src/assets/producto-frutos.jpg"
-                        alt="Frutos frescos de producción agrícola"
-                        loading="lazy"
-                    />
-                    <span class="product-number">03</span>
-                </div>
-
-                <div class="product-info">
-                    <span class="product-category">PRODUCCIÓN NATURAL</span>
-                    <h3>Frutos</h3>
-                    <p>
-                        Conoce nuestra oferta de frutos y productos
-                        disponibles de origen agrícola.
-                    </p>
-                    <a href="./pages/frutos.html">
-                        Explorar frutos <span>→</span>
-                    </a>
-                </div>
-            </article>
+                        <a href="{{@root.baseUrl}}{{url}}">
+                            {{linkText}} <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </article>
+            {{/each}}
 
         </div>
 

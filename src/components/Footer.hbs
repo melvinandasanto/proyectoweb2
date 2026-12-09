@@ -5,7 +5,7 @@
 
             <div class="footer-brand">
                 <a href="{{baseUrl}}index.html" class="footer-logo">
-                    <span>🌱</span>
+                    <span aria-hidden="true">🌱</span>
                     INSA<span>VA</span>
                 </a>
 
@@ -16,27 +16,20 @@
                 </p>
             </div>
 
-            <div class="footer-links">
-                <h3>Explora</h3>
-                <ul>
-                    <li><a href="{{baseUrl}}index.html">Inicio</a></li>
-                    <li><a href="{{baseUrl}}pages/nosotros.html">Nosotros</a></li>
-                    <li><a href="{{baseUrl}}pages/insumos.html">Insumos</a></li>
-                    <li><a href="{{baseUrl}}pages/semillas.html">Semillas</a></li>
-                    <li><a href="{{baseUrl}}pages/frutos.html">Frutos</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-links">
-                <h3>Servicios y portal</h3>
-                <ul>
-                    <li><a href="{{baseUrl}}pages/maquila.html">Maquila</a></li>
-                    <li><a href="{{baseUrl}}pages/consultas-reportes.html">Consultas y reportes</a></li>
-                    <li><a href="{{baseUrl}}pages/login.html">Iniciar sesión</a></li>
-                    <li><a href="{{baseUrl}}pages/pedidos.html">Pedidos</a></li>
-                    <li><a href="{{baseUrl}}pages/seguimiento-pedidos.html">Seguimiento</a></li>
-                </ul>
-            </div>
+            {{#each footerGroups}}
+                <div class="footer-links">
+                    <h3>{{title}}</h3>
+                    <ul>
+                        {{#each links}}
+                            <li>
+                                <a href="{{@root.baseUrl}}{{url}}">
+                                    {{label}}
+                                </a>
+                            </li>
+                        {{/each}}
+                    </ul>
+                </div>
+            {{/each}}
 
             <div class="footer-contact">
                 <h3>¿Necesitas ayuda?</h3>
